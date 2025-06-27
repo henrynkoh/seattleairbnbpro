@@ -1,112 +1,61 @@
-# Seattle Airbnb Pro - YouTube Shorts Automation
+# Seattle Airbnb Pro
 
-Automates the creation and publishing of YouTube Shorts focused on Airbnb co-hosting tips for Seattle properties.
+An automated system for managing Airbnb co-hosting operations in Seattle, featuring YouTube Shorts content generation and property management automation.
 
 ## Features
 
-- Crawls Craigslist for long-term rental opportunities (3+ weeks listed)
-- Analyzes Airbnb/VRBO pricing data
-- Generates co-hosting strategies and case studies
-- Produces 30-second Shorts with:
-  - Text-to-speech narration
-  - Stock video backgrounds
-  - Dynamic charts
-  - Professional overlays
-- Automated YouTube upload with SEO optimization
+- 🏠 Automated property analysis and management
+- 📊 Real-time market data analysis
+- 🎥 Automated YouTube Shorts generation
+- 💰 Profit optimization algorithms
+- 🤖 Automated guest communication
 
 ## Tech Stack
 
 - Ruby on Rails 7.1
-- SQLite (database)
-- Sidekiq (background jobs)
-- MoviePy (video editing)
-- gTTS (text-to-speech)
-- YouTube Data API v3
-- Pexels API (stock videos)
+- Python (MoviePy, gTTS)
+- Redis & Sidekiq
+- SQLite Database
+- YouTube API Integration
 
-## Setup
+## Getting Started
 
-1. Install dependencies:
-   ```bash
-   # Install Ruby 3.2.2
-   rbenv install 3.2.2
-   rbenv global 3.2.2
+### Prerequisites
 
-   # Install Python
-   brew install python
+- Ruby 3.2.2
+- Python 3.8+
+- Node.js 16+
+- FFmpeg
+- Redis
 
-   # Clone repository
-   git clone https://github.com/yourusername/seattleairbnbpro.git
-   cd seattleairbnbpro
-   ```
+### Installation
 
-2. Configure environment variables:
-   ```bash
-   cp .env.example .env
-   # Add your API keys:
-   # - NEWSAPI_KEY
-   # - PEXELS_API_KEY
-   # - GOOGLE_CREDENTIALS (YouTube API service account JSON)
-   ```
+```bash
+# Clone the repository
+git clone git@github.com:henrynkoh/seattleairbnbpro.git
+cd seattleairbnbpro
 
-3. Run setup script:
-   ```bash
-   ./scripts/setup.sh
-   ```
+# Install dependencies
+bundle install
+pip install -r requirements.txt
 
-4. Start services:
-   ```bash
-   # Start Rails server
-   rails server
+# Setup database
+rails db:create db:migrate db:seed
 
-   # Start Sidekiq
-   bundle exec sidekiq
-   ```
+# Start the server
+rails server
+```
 
-5. Visit dashboard:
-   - Main dashboard: http://localhost:3000
-   - Sidekiq dashboard: http://localhost:3000/sidekiq
+## Documentation
 
-## Workflow
-
-1. Crawler runs daily at 6 AM (Mon-Fri)
-2. Analyzes rental data and generates strategies
-3. Creates video script
-4. Produces video with MoviePy
-5. Uploads to YouTube as Shorts
-
-## Development
-
-- Models:
-  - `CoHostingTip`: Stores rental data and strategies
-  - `Video`: Manages video production pipeline
-
-- Services:
-  - `CoHostingCrawler`: Scrapes rental data
-  - `CoHostingAnalyzer`: Generates strategies
-  - `ScriptGenerator`: Creates video scripts
-  - `VideoProducer`: Produces videos
-  - `YouTubeUploader`: Handles YouTube upload
-
-- Background Jobs:
-  - `CrawlCoHostingTipsJob`
-  - `AnalyzeCoHostingTipsJob`
-  - `GenerateScriptJob`
-  - `ProduceVideoJob`
-  - `UploadVideoJob`
-
-## Contributing
-
-1. Fork repository
-2. Create feature branch
-3. Commit changes
-4. Push to branch
-5. Create pull request
+- [User Manual](docs/manual/USER_MANUAL.md)
+- [Tutorial](docs/tutorial/TUTORIAL.md)
+- [Marketing Materials](docs/marketing/SOCIAL_MEDIA_ADS.md)
 
 ## License
 
-MIT License
+This project is proprietary software. All rights reserved.
 
 ## Author
 
-Your Name
+Henry Oh
