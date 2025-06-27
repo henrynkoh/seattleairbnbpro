@@ -1,0 +1,8 @@
+:queues:
+  - default
+
+:schedule:
+  crawl_co_hosting_tips_job:
+    cron: '0 6 * * 1-5'  # Run at 6 AM Mon-Fri
+    class: CrawlCoHostingTipsJob
+    queue: default 
