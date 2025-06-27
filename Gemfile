@@ -3,7 +3,7 @@ source 'https://rubygems.org'
 ruby '3.2.2'
 
 # Rails core
-gem 'rails', '~> 7.1'
+gem 'rails', '~> 8.0'
 gem 'sqlite3'
 gem 'puma'
 gem 'bootsnap', require: false
